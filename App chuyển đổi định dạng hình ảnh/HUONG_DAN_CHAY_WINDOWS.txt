@@ -1,19 +1,12 @@
-=== CHẠY TRÊN MÁY WINDOWS BẤT KỲ ===
+=== CHẠY TRÊN MÁY WINDOWS BẤT KỲ (KHÔNG CẦN CÀI PYTHON) ===
 
-CÁCH 1: CHẠY TRỰC TIẾP (KHI COPY CẢ THƯ MỤC APP SANG WINDOWS)
-- Nhấp đúp chuột vào file: setup_and_run.bat
-  (Tự tìm/cài Python qua winget nếu thiếu, tự tạo .venv_win, cài thư viện và mở app)
+CÁCH DỄ NHẤT: TẢI ĐÚNG 1 FILE .EXE ĐỘC LẬP TỪ GITHUB ACTIONS
+1. Mở trang GitHub của dự án:
+   https://github.com/gnurt169-max/TrungLNM-App/actions
+2. Bấm vào mục "Build ImageConverterPro (Windows EXE)" (lần chạy mới nhất có dấu tích xanh).
+3. Cuộn xuống phần "Artifacts" và tải: ImageConverterPro-Windows-EXE.
+4. Giải nén lấy duy nhất file: ImageConverterPro.exe
+5. Copy file ImageConverterPro.exe sang bất kỳ máy Windows nào và nhấp đúp để chạy ngay!
+   (Không cần cài Python, không cần cài thư viện, không cần mạng).
 
-Hoặc mở CMD / PowerShell tại thư mục app và chạy:
-  setup_and_run.bat
-
-Lần sau đã cài xong chỉ cần chạy nhanh bằng lệnh:
-  .venv_win\Scripts\pythonw.exe main.py
-
-
-CÁCH 2: TẠO FILE .EXE ĐỘC LẬP (MANG SANG MÁY WINDOWS KHÁC KHÔNG CẦN PYTHON)
-- Trên 1 máy Windows bất kỳ đã có Python, nhấp đúp: build_exe.bat
-- Hoặc chạy trong CMD:
-  build_exe.bat
-- Lấy file kết quả tại: dist\ImageConverterPro.exe
-  (Copy duy nhất file .exe này sang máy Windows nào cũng chạy thẳng được)
+Lưu ý: Nếu Windows Defender SmartScreen hiện cảnh báo lần đầu (do app tự build chưa mua chứng chỉ ký số), bấm "More info" -> "Run anyway".

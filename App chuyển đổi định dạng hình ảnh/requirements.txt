@@ -1,8 +1,8 @@
-# Giao diện desktop hiện đại (hỗ trợ Dark Mode, Drag & Drop native, đa luồng QThread)
+# Desktop UI (Dark Mode, Drag & Drop, QThread)
 PyQt6>=6.7.0
 
-# Thư viện xử lý hình ảnh lõi (JPG, PNG, WEBP, BMP, TIFF, EXIF, ICC Profile)
+# Core image processing (JPG, PNG, WEBP, BMP, TIFF, EXIF, ICC Profile)
 Pillow>=10.4.0
 
-# Plugin giải mã & mã hóa chuẩn định dạng HEIC/HEIF của Apple (bao gồm Lossless & Display P3)
+# Apple HEIC/HEIF support
 pillow-heif>=0.18.0
