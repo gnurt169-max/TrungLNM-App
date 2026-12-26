@@ -11,6 +11,9 @@ on:
 jobs:
   build-windows:
     runs-on: windows-latest
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: 'utf-8'
     defaults:
       run:
         shell: pwsh
@@ -24,17 +27,20 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Locate app directory & install dependencies
+      - name: Copy app to ASCII build folder & install dependencies
         run: |
           $appDir = (Get-ChildItem -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'main.py') } | Select-Object -First 1).FullName
           if (-not $appDir) { throw "Could not find directory containing main.py" }
-          "APP_DIR=$appDir" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
-          python -m pip install --upgrade pip
-          python -m pip install -r (Join-Path $appDir 'requirements.txt') pyinstaller
+          $buildDir = "C:\build_app"
+          New-Item -ItemType Directory -Force -Path $buildDir | Out-Null
+          Copy-Item -Path (Join-Path $appDir '*') -Destination $buildDir -Recurse -Force
+          Set-Location $buildDir
+          python -m pip install --upgrade pip --progress-bar off
+          python -m pip install -r requirements.txt pyinstaller --progress-bar off
 
       - name: Build standalone ImageConverterPro.exe
         run: |
-          Set-Location $env:APP_DIR
+          Set-Location "C:\build_app"
           pyinstaller `
             --noconfirm `
             --clean `
@@ -52,6 +58,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ImageConverterPro-Windows-EXE
-          path: ${{ env.APP_DIR }}\dist\ImageConverterPro.exe
+          path: C:\build_app\dist\ImageConverterPro.exe
           retention-days: 90
           if-no-files-found: error
