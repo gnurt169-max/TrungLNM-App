@@ -1,0 +1,19 @@
+=== CHẠY TRÊN MÁY WINDOWS BẤT KỲ ===
+
+CÁCH 1: CHẠY TRỰC TIẾP (KHI COPY CẢ THƯ MỤC APP SANG WINDOWS)
+- Nhấp đúp chuột vào file: setup_and_run.bat
+  (Tự tìm/cài Python qua winget nếu thiếu, tự tạo .venv_win, cài thư viện và mở app)
+
+Hoặc mở CMD / PowerShell tại thư mục app và chạy:
+  setup_and_run.bat
+
+Lần sau đã cài xong chỉ cần chạy nhanh bằng lệnh:
+  .venv_win\Scripts\pythonw.exe main.py
+
+
+CÁCH 2: TẠO FILE .EXE ĐỘC LẬP (MANG SANG MÁY WINDOWS KHÁC KHÔNG CẦN PYTHON)
+- Trên 1 máy Windows bất kỳ đã có Python, nhấp đúp: build_exe.bat
+- Hoặc chạy trong CMD:
+  build_exe.bat
+- Lấy file kết quả tại: dist\ImageConverterPro.exe
+  (Copy duy nhất file .exe này sang máy Windows nào cũng chạy thẳng được)

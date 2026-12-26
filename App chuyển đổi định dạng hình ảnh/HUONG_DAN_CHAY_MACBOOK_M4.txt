@@ -1,0 +1,8 @@
+# Di chuyển vào thư mục app
+cd "/Users/trunglnm/TrungLNMApp/App chuyển đổi định dạng hình ảnh"
+
+# Chạy app (nếu đã có .venv)
+.venv/bin/python main.py
+
+# Hoặc tự cài thư viện & chạy
+./setup_and_run.sh
