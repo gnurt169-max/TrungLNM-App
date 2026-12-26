@@ -1,0 +1,57 @@
+name: Build ImageConverterPro (Windows EXE)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/build-windows-exe.yml'
+      - 'App chuyển đổi định dạng hình ảnh/**'
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Locate app directory & install dependencies
+        run: |
+          $appDir = (Get-ChildItem -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'main.py') } | Select-Object -First 1).FullName
+          if (-not $appDir) { throw "Could not find directory containing main.py" }
+          "APP_DIR=$appDir" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          python -m pip install --upgrade pip
+          python -m pip install -r (Join-Path $appDir 'requirements.txt') pyinstaller
+
+      - name: Build standalone ImageConverterPro.exe
+        run: |
+          Set-Location $env:APP_DIR
+          pyinstaller `
+            --noconfirm `
+            --clean `
+            --windowed `
+            --onefile `
+            --name "ImageConverterPro" `
+            --collect-all pillow_heif `
+            --hidden-import pillow_heif `
+            main.py
+          if (-not (Test-Path "dist\ImageConverterPro.exe")) {
+            throw "Build finished but dist\ImageConverterPro.exe was not found."
+          }
+
+      - name: Upload ImageConverterPro.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: ImageConverterPro-Windows-EXE
+          path: ${{ env.APP_DIR }}\dist\ImageConverterPro.exe
+          retention-days: 90
+          if-no-files-found: error
